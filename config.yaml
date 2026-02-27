@@ -1,0 +1,68 @@
+# Gold Price Monitor Configuration
+# 黄金价格监控配置
+
+# 监控设置
+monitor:
+  # 检查间隔（毫秒）
+  check_interval: 600000  # 10分钟
+  
+  # 价格阈值（人民币/克）
+  thresholds:
+    low: 1030      # 低价预警
+    high: 1130     # 高价预警
+    change: 5      # 涨跌幅预警（%）
+  
+  # 监控时段（24小时制）
+  trading_hours:
+    start: "09:00"
+    end: "15:30"
+    timezone: "Asia/Shanghai"
+
+# 数据源配置
+data_source:
+  # 上海黄金交易所AU9999
+  sge_au9999:
+    name: "上海黄金交易所AU9999"
+    symbol: "AU9999"
+    unit: "元/克"
+  
+  # 备用数据源（可选）
+  backup:
+    enabled: false
+    sources: []
+
+# 通知配置
+notifications:
+  # 飞书机器人
+  feishu:
+    enabled: true
+    webhook: ""  # 填入你的飞书机器人webhook地址
+  
+  # 其他通知渠道（可选）
+  email:
+    enabled: false
+    smtp_server: ""
+    username: ""
+    password: ""
+    to_address: ""
+  
+  # 通知频率限制
+  rate_limit:
+    enabled: true
+    min_interval: 1800  # 同一类型预警最小间隔（秒）
+
+# 数据存储
+storage:
+  # 数据保留天数
+  retention_days: 90
+  
+  # 文件路径
+  paths:
+    price: "./data/au9999_price.txt"
+    history: "./data/price_history.txt"
+    alerts: "./data/price_alerts.log"
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(levelname)s - %(message)s"
